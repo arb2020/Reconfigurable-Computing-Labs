@@ -1,0 +1,29 @@
+module divide_by_16(
+//input signals
+input clk,
+input rst,
+//output signal
+output reg out_clk
+);
+
+//register & wire
+reg [3:0]cnt;
+wire clk_;
+
+//Combinational Block
+assign clk_ = ~clk;
+
+//Counter Bolck
+always@(posedge clk)begin
+  if(rst) cnt <= 4'd0;
+  else if(cnt == 4'd1) cnt <= 4'd0;
+  else cnt <= cnt + 1'b1;
+end
+
+//Generate Output signal
+always@(posedge clk)begin
+  if(rst) out_clk <= 0;
+  else if(cnt == 4'd1) out_clk <= clk_;
+  else out_clk <= 0;
+end
+endmodule

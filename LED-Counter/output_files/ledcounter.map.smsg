@@ -1,0 +1,1 @@
+Warning (10268): Verilog HDL information at ledcounter.sv(18): always construct contains both blocking and non-blocking assignments File: /home/areeb-iqbal/Desktop/EEDG-6370-DARC/ledcounter/ledcounter.sv Line: 18
